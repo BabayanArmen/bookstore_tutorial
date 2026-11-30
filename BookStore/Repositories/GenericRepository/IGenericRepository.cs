@@ -11,7 +11,7 @@ namespace BookStore.Repositories.GenericRepository
     {
         Task<PageResult<TEntity>> GetAllAsync(
             TFilter filter,
-            Func<IQueryable<TEntity>, IQueryable<TEntity>>? include = null);
+            Func<IQueryable<TEntity>, IQueryable<TEntity>>? includes = null);
         Task<TEntity?> GetByIdAsync(int id);
         Task<TEntity> AddAsync(TEntity entity);
         Task<bool> UpdateAsync(TUpdateEntity entity);

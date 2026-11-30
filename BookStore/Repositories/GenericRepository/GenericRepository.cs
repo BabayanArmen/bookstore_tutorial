@@ -45,7 +45,7 @@ namespace BookStore.Repositories.GenericRepository
             return true;
         }
 
-        public async Task<PageResult<TEntity>> GetAllAsync(TFilter filter, IQueryable<TEntity>? include = null) 
+        public async Task<PageResult<TEntity>> GetAllAsync(TFilter filter, Func<IQueryable<TEntity>, IQueryable<TEntity>>? includes = null) 
         {
 
             //IQueryable<TEntity> query = _dbSet;
@@ -81,6 +81,19 @@ namespace BookStore.Repositories.GenericRepository
             //    Data = autors,
             //    PageInfo = pageInfo
             //};
+
+            IQueryable<TEntity> query = _dbSet;
+
+            if (includes != null)
+            {
+                query = includes(query);
+            }
+
+            var (filteredQuery, pageInfo) = filter.Apply(query);
+
+
+
+            return null;
         }
 
         public Task<TEntity?> GetByIdAsync(int id)
