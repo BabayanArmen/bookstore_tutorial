@@ -6,8 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookStore.Repositories.GenericRepository
 {
-    public class GenericRepository<TEntity, TUpdateEntity, TFilter> 
-        : IGenericRepository<TEntity, TUpdateEntity, TFilter>
+    public class GenericRepository<TEntity, TFilter> 
+        : IGenericRepository<TEntity, TFilter>
         where TEntity : BaseEntity
         where TFilter : BaseFilter<TEntity>
     {
@@ -20,7 +20,9 @@ namespace BookStore.Repositories.GenericRepository
             _dbSet = db.Set<TEntity>();
         }
 
-        public async Task<PageResult<TEntity>> GetAllAsync(TFilter filter, Func<IQueryable<TEntity>, IQueryable<TEntity>>? includesDelegate = null)
+        public async Task<PageResult<TEntity>> GetAllAsync(
+            TFilter filter, 
+            Func<IQueryable<TEntity>, IQueryable<TEntity>>? includesDelegate = null)
         {
             IQueryable<TEntity> query = _dbSet;
 
@@ -52,25 +54,6 @@ namespace BookStore.Repositories.GenericRepository
             return entity;
         }
 
-        public Task<bool> UpdateAsync(TUpdateEntity entity)
-        {
-    //        var existingAuthor = await _db.Authors
-    //.FirstOrDefaultAsync(x => x.Id == author.Id);
-
-    //        if (existingAuthor is null)
-    //        {
-    //            return false;
-    //        }
-
-    //        existingAuthor.Name = author.Name;
-    //        existingAuthor.ModifyDate = DateTime.UtcNow;
-
-    //        await _db.SaveChangesAsync();
-
-    //        return true;
-            throw new NotImplementedException();
-        }
-
         public async Task<bool> DeleteAsync(int id)
         {
             var entity = await _dbSet
@@ -87,6 +70,11 @@ namespace BookStore.Repositories.GenericRepository
             await _db.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await _db.SaveChangesAsync();
         }
     }
 }
