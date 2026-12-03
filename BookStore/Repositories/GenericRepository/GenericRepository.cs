@@ -45,55 +45,24 @@ namespace BookStore.Repositories.GenericRepository
             return true;
         }
 
-        public async Task<PageResult<TEntity>> GetAllAsync(TFilter filter, Func<IQueryable<TEntity>, IQueryable<TEntity>>? includes = null) 
+        public async Task<PageResult<TEntity>> GetAllAsync(TFilter filter, Func<IQueryable<TEntity>, IQueryable<TEntity>>? includesDelegate = null) 
         {
-
-            //IQueryable<TEntity> query = _dbSet;
-
-            //if (includes != null)
-            //{
-            //    query = includes(query);
-            //}
-
-            //var (filteredQuery, pageInfo) = filter.Apply(query);
-
-            //var data = await filteredQuery.ToListAsync();
-
-            //return new PageResult<TEntity>
-            //{
-            //    Data = data,
-            //    PageInfo = pageInfo
-            //};
-
-
-            //var query = _dbSet
-            //    .Include(x => x.Books)
-            //    .Include(x => x.AuthorPublishers)
-            //    .AsQueryable();
-
-            //var (filteredQuery, pageInfo) = filter.Apply(query);
-
-            //var autors = await filteredQuery
-            //    .ToListAsync();
-
-            //return new PageResult<Author>
-            //{
-            //    Data = autors,
-            //    PageInfo = pageInfo
-            //};
-
             IQueryable<TEntity> query = _dbSet;
 
-            if (includes != null)
+            if (includesDelegate != null)
             {
-                query = includes(query);
+                query = includesDelegate(query);
             }
 
             var (filteredQuery, pageInfo) = filter.Apply(query);
 
+            var data = await filteredQuery.ToListAsync();
 
-
-            return null;
+            return new PageResult<TEntity>
+            {
+                Data = data,
+                PageInfo = pageInfo,
+            };
         }
 
         public Task<TEntity?> GetByIdAsync(int id)

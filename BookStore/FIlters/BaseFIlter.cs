@@ -1,8 +1,9 @@
 ﻿using BookStore.Entities;
+using BookStore.Models;
 
 namespace BookStore.FIlters
 {
-    public class BaseFilter<T> where T : BaseEntity
+    public abstract class BaseFilter<T> where T : BaseEntity
     {
         public int? Id { get; set; }
         public DateTime? CreateDate { get; set; }
@@ -40,6 +41,8 @@ namespace BookStore.FIlters
 
             return query;
         }
+
+        public abstract (IQueryable<T>, PageInfo) Apply(IQueryable<T> query);
 
     }
 }

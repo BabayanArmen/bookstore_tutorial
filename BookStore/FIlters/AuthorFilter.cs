@@ -7,7 +7,7 @@ namespace BookStore.FIlters
     {
         public string? Name { get; set; }
 
-        public (IQueryable<Author>, PageInfo) Apply(IQueryable<Author> query)
+        public override (IQueryable<Author>, PageInfo) Apply(IQueryable<Author> query)
         {
             query = base.BaseFilterApply(query);
 
