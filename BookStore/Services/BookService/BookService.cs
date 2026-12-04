@@ -1,5 +1,8 @@
-﻿using BookStore.DTOs.Book;
+﻿using BookStore.DTOs.Author;
+using BookStore.DTOs.Book;
+using BookStore.Entities;
 using BookStore.FIlters;
+using BookStore.Mappers;
 using BookStore.Models;
 using BookStore.Repositories.BookRepo;
 
@@ -15,14 +18,35 @@ namespace BookStore.Services.BookService
             _repo = repo;
         }
 
-        public Task<Response<BookDto>> Add(CreateBookDto dto)
+        public async Task<Response<BookDto>> Add(CreateBookDto dto)
         {
-            throw new NotImplementedException();
+            var dublicate = await _repo.DublicateTitle(dto.Title);
+
+            if (dublicate)
+            {
+                return Result.Fail<BookDto>("Title is already exists");
+            }
+
+            var book = await _repo.AddAsync(dto.CreateToEntity());
+
+            if (book is null)
+            {
+                return Result.Fail<BookDto>("Not created");
+            }
+
+            return Result.Success<BookDto>(book.ToDto());
         }
 
-        public Task<Response<bool>> Delete(int id)
+        public async Task<Response<bool>> Delete(int id)
         {
-            throw new NotImplementedException();
+            var result = await _repo.DeleteAsync(id);
+
+            if (!result)
+            {
+                return Result.Fail<bool>("Book not found");
+            }
+
+            return Result.Success<bool>(result);
         }
 
         public Task<Response<List<BookDto>>> GetAll(BookFilter filter)
