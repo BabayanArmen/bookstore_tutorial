@@ -44,7 +44,7 @@ namespace BookStore.Repositories.BookRepo
 
             return true;
         }
-        public async Task<bool> DublicateName(string title)
+        public async Task<bool> DublicateTitle(string title)
         {
             return await _db.Books
                 .AnyAsync(x => x.Title == title);
