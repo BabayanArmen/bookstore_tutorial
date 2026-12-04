@@ -42,6 +42,30 @@ namespace BookStore.FIlters
             return query;
         }
 
+        public (IQueryable<T>, PageInfo) GetFilterQueryWithPageInfo(IQueryable<T> query)
+        {
+            var totalRecords = query.Count();
+
+            var pageSize = Math.Clamp(Take, 1, 100);
+
+            var pageNumber = Math.Max(Skip, 1);
+
+            var filteredQuery = query
+                  .OrderBy(x => x.Id)
+                  .Skip((pageNumber - 1) * pageSize)
+                  .Take(pageSize);
+
+            var pageInfo = new PageInfo
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalRecords = totalRecords,
+                TotalPages = (int)Math.Ceiling(totalRecords / (double)pageSize)
+            };
+
+            return (filteredQuery, pageInfo);
+        }
+
         public abstract (IQueryable<T>, PageInfo) Apply(IQueryable<T> query);
 
     }
