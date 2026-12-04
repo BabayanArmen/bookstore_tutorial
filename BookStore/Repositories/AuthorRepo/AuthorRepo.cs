@@ -108,5 +108,11 @@ namespace BookStore.Repositories.AuthorRepo
 
             return true;
         }
+
+        public async Task<bool> DublicateName(string name)
+        {
+            return await _db.Authors
+                .AnyAsync(x => x.Name == name);
+        }
     }
 }

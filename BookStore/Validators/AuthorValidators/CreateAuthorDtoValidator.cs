@@ -10,7 +10,7 @@ namespace BookStore.Validators.AuthorValidators
             RuleFor(x => x.Name)
                 .NotEmpty()
                 .WithMessage("Author name is required")
-                .MaximumLength(5)
+                .MaximumLength(50)
                 .WithMessage("Author name is not valid");
         }
     }
