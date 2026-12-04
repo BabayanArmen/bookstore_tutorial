@@ -1,6 +1,4 @@
-﻿using BookStore.DTOs.Author;
-using BookStore.DTOs.Book;
-using BookStore.Entities;
+﻿using BookStore.DTOs.Book;
 using BookStore.FIlters;
 using BookStore.Mappers;
 using BookStore.Models;
@@ -49,19 +47,44 @@ namespace BookStore.Services.BookService
             return Result.Success<bool>(result);
         }
 
-        public Task<Response<List<BookDto>>> GetAll(BookFilter filter)
+        public async Task<Response<List<BookDto>>> GetAll(BookFilter filter)
         {
-            throw new NotImplementedException();
+            var result = await _repo.GetAllAsync(filter);
+
+            if (result is null)
+            {
+                return Result.Fail<List<BookDto>>("Result not found");
+            }
+
+            return Result.Success<List<BookDto>>
+            (
+                result?.Data?.Select(x => x.ToDto()).ToList(),
+                result?.PageInfo
+            );
         }
 
-        public Task<Response<BookDto>> GetById(int id)
+        public async Task<Response<BookDto>> GetById(int id)
         {
-            throw new NotImplementedException();
+            var book = await _repo.GetByIdAsync(id);
+
+            if (book is null)
+            {
+                return Result.Fail<BookDto>("Result not found");
+            }
+
+            return Result.Success<BookDto>(book.ToDto());
         }
 
-        public Task<Response<bool>> Update(UpdateBookDto dto)
+        public async Task<Response<bool>> Update(UpdateBookDto dto)
         {
-            throw new NotImplementedException();
+            var result = await _repo.UpdateAsync(dto);
+
+            if (!result)
+            {
+                return Result.Fail<bool>("Book not found");
+            }
+
+            return Result.Success<bool>(result);
         }
     }
 }
