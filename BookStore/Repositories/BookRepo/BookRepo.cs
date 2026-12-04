@@ -22,11 +22,26 @@ namespace BookStore.Repositories.BookRepo
                 return false;
             }
 
-            existingBook.Title = book.Title;
-            existingBook.ModifyDate = book.ModifyDate;
+            bool hasChanges = false;
 
-            await base.SaveChangesAsync();
-            
+            if (existingBook.Title.ToLower().Trim() != book.Title.ToLower().Trim())
+            {
+                existingBook.Title = book.Title;
+                hasChanges = true;
+            }
+
+            if (existingBook.AuthorId != book.AuthorId)
+            {
+                existingBook.AuthorId = book.AuthorId;
+                hasChanges = true;
+            }
+
+            if (hasChanges)
+            {
+                existingBook.ModifyDate = book.ModifyDate;
+                await base.SaveChangesAsync();
+            }
+
             return true;
         }
         public async Task<bool> DublicateName(string title)

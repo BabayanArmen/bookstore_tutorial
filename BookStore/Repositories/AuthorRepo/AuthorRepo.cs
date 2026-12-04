@@ -22,10 +22,12 @@ namespace BookStore.Repositories.AuthorRepo
                 return false;
             }
 
-            existingAuthor.Name = author.Name;
-            existingAuthor.ModifyDate = DateTime.UtcNow;
-
-            await base.SaveChangesAsync();
+            if (existingAuthor.Name.ToLower().Trim() != author.Name.ToLower().Trim())
+            {
+                existingAuthor.Name = author.Name;
+                existingAuthor.ModifyDate = DateTime.UtcNow;
+                await base.SaveChangesAsync();
+            }
 
             return true;
         }
