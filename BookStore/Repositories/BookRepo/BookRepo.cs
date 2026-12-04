@@ -1,6 +1,39 @@
-﻿namespace BookStore.Repositories.BookRepo
+﻿using BookStore.Data;
+using BookStore.DTOs.Book;
+using BookStore.Entities;
+using BookStore.FIlters;
+using BookStore.Repositories.GenericRepository;
+using Microsoft.EntityFrameworkCore;
+
+namespace BookStore.Repositories.BookRepo
 {
-    public class BookRepo
+    public class BookRepo : GenericRepository<Book, BookFilter>, IBookRepo
     {
+        public BookRepo(AppDbContext db) : base(db)
+        {
+
+        }
+        public async Task<bool> UpdateAsync(UpdateBookDto book)
+        {
+            var existingBook = await base.GetByIdAsync(book.Id);
+
+            if (existingBook is null)
+            {
+                return false;
+            }
+
+            existingBook.Title = book.Title;
+            existingBook.ModifyDate = book.ModifyDate;
+
+            await base.SaveChangesAsync();
+            
+            return true;
+        }
+        public async Task<bool> DublicateName(string title)
+        {
+            return await _db.Books
+                .AnyAsync(x => x.Title == title);
+        }
+
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace BookStore.DTOs.Book
 {
-    public class UpdateBookDto
+    public class UpdateBookDto : BaseDto
     {
         public string Title { get; set; } = string.Empty;
         public int AuthorId { get; set; }

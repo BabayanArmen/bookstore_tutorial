@@ -1,10 +1,14 @@
-﻿using BookStore.Entities;
+﻿using BookStore.DTOs.Author;
+using BookStore.DTOs.Book;
+using BookStore.Entities;
 using BookStore.FIlters;
 using BookStore.Repositories.GenericRepository;
 
 namespace BookStore.Repositories.BookRepo
 {
-    //public interface IBookRepo : IGenericRepository<Book, AuthorFilter>
-    //{
-    //}
+    public interface IBookRepo : IGenericRepository<Book, BookFilter>
+    {
+        Task<bool> UpdateAsync(UpdateBookDto book);
+        Task<bool> DublicateName(string name);
+    }
 }
