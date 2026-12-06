@@ -5,7 +5,7 @@ using BookStore.FIlters;
 using BookStore.Repositories.GenericRepository;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookStore.Repositories.BookRepo
+namespace BookStore.Repositories.BookRepository
 {
     public class BookRepo : GenericRepository<Book, BookFilter>, IBookRepo
     {

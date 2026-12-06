@@ -4,7 +4,7 @@ using BookStore.FIlters;
 using BookStore.Models;
 using BookStore.Repositories.GenericRepository;
 
-namespace BookStore.Repositories.AuthorRepo
+namespace BookStore.Repositories.AuthorRepository
 {
     public interface IAuthorRepo : IGenericRepository<Author, AuthorFilter>
     {

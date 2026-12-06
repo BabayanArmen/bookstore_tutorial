@@ -3,7 +3,7 @@ using BookStore.Entities;
 using BookStore.FIlters;
 using BookStore.Models;
 
-namespace BookStore.Services.AuthorService
+namespace BookStore.Services.AuthorServices
 {
     public interface IAuthorService
     {

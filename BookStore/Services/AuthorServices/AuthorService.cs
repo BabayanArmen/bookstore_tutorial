@@ -2,9 +2,10 @@
 using BookStore.FIlters;
 using BookStore.Mappers;
 using BookStore.Models;
-using BookStore.Repositories.AuthorRepo;
+using BookStore.Repositories.AuthorRepository;
+using Microsoft.EntityFrameworkCore;
 
-namespace BookStore.Services.AuthorService
+namespace BookStore.Services.AuthorServices
 {
     public class AuthorService : IAuthorService
     {
@@ -46,7 +47,11 @@ namespace BookStore.Services.AuthorService
 
         public async Task<Response<List<AuthorDto>>> GetAll(AuthorFilter filter)
         {
-            var result = await _repo.GetAllAsync(filter);
+            var result = await _repo.GetAllAsync
+                (
+                    filter, 
+                    query => query.Include(x => x.Books) 
+                );
 
             if (result == null)
             {
@@ -62,14 +67,18 @@ namespace BookStore.Services.AuthorService
 
         public async Task<Response<AuthorDto>> GetById(int id)
         {
-            var author = await _repo.GetByIdAsync(id);
+            var author = await _repo.GetByIdAsync
+                (
+                    id,
+                    query => query.Include(x => x.Books)
+                );
 
             if (author == null)
             {
                 return Result.Fail<AuthorDto>("Author not found");
             }
 
-            return Result.Success<AuthorDto>(author.ToDto());
+            return Result.Success<AuthorDto>(author.ToDto(includeBook: true));
         }
 
         public async Task<Response<bool>> Update(UpdateAuthorDto dto)

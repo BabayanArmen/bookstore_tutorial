@@ -2,9 +2,9 @@
 using BookStore.FIlters;
 using BookStore.Mappers;
 using BookStore.Models;
-using BookStore.Repositories.BookRepo;
+using BookStore.Repositories.BookRepository;
 
-namespace BookStore.Services.BookService
+namespace BookStore.Services.BookServices
 {
     public class BookService : IBookService
 

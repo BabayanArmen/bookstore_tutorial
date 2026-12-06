@@ -1,14 +1,13 @@
 using BookStore.Data;
-using BookStore.DTOs.Author;
 using BookStore.MIddlewares;
-using BookStore.Repositories.AuthorRepo;
-using BookStore.Services.AuthorService;
-using BookStore.Validators.AuthorValidators;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 //using Npgsql;
 using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 using System.Reflection;
+using BookStore.Services;
+using BookStore.Repositories;
+
 //using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,9 +16,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.RegisterServices();
 
-builder.Services.AddScoped<IAuthorRepo, AuthorRepo>();
+builder.Services.RegisterRepositories();
 
 builder.Services.AddDbContext<AppDbContext>(options => options
     .UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))

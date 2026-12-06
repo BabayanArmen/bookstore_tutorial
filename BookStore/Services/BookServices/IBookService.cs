@@ -3,7 +3,7 @@ using BookStore.DTOs.Book;
 using BookStore.FIlters;
 using BookStore.Models;
 
-namespace BookStore.Services.BookService
+namespace BookStore.Services.BookServices
 {
     public interface IBookService
     {

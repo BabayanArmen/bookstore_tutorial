@@ -1,6 +1,6 @@
 ﻿using BookStore.DTOs.Author;
 using BookStore.FIlters;
-using BookStore.Services.AuthorService;
+using BookStore.Services.AuthorServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookStore.Controllers

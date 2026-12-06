@@ -1,11 +1,12 @@
 ﻿using BookStore.DTOs.Author;
+using BookStore.DTOs.Book;
 using BookStore.Entities;
 
 namespace BookStore.Mappers
 {
     public static class AuthorMapper
     {
-        public static AuthorDto ToDto(this Author author)
+        public static AuthorDto ToDto(this Author author, bool includeBook = false)
         {
             return new AuthorDto
             {
@@ -18,6 +19,15 @@ namespace BookStore.Mappers
                 BookIds = author.Books
                     .Select(b => b.Id)
                     .ToList(),
+
+                Books = includeBook 
+                    ? author.Books
+                    .Select(b => new BookDto
+                    {
+                        Id = b.Id,
+                        Title = b.Title,
+                    }).ToList() 
+                    : null,
 
                 PublisherIds = author.AuthorPublishers
                     .Select(ap => ap.PublisherId)

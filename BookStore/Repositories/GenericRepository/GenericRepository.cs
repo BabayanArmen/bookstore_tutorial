@@ -42,9 +42,18 @@ namespace BookStore.Repositories.GenericRepository
             };
         }
 
-        public async Task<TEntity?> GetByIdAsync(int id)
+        public async Task<TEntity?> GetByIdAsync(
+            int id,
+            Func<IQueryable<TEntity>, IQueryable<TEntity>>? includesDelegate = null)
         {
-            return await _dbSet.FirstOrDefaultAsync(x => x.Id == id);
+            IQueryable<TEntity> query = _dbSet;
+
+            if (includesDelegate != null)
+            {
+                query = includesDelegate(query);
+            }
+
+            return await query.FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<TEntity> AddAsync(TEntity entity)

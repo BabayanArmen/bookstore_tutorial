@@ -4,7 +4,7 @@ using BookStore.Entities;
 using BookStore.FIlters;
 using BookStore.Repositories.GenericRepository;
 
-namespace BookStore.Repositories.BookRepo
+namespace BookStore.Repositories.BookRepository
 {
     public interface IBookRepo : IGenericRepository<Book, BookFilter>
     {
