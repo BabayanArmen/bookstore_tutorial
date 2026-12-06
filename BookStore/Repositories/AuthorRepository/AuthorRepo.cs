@@ -1,7 +1,7 @@
 ﻿using BookStore.Data;
 using BookStore.DTOs.Author;
 using BookStore.Entities;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Repositories.GenericRepository;
 using Microsoft.EntityFrameworkCore;
 

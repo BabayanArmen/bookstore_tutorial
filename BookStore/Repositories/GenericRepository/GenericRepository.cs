@@ -1,6 +1,6 @@
 ﻿using BookStore.Data;
 using BookStore.Entities;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Models;
 using Microsoft.EntityFrameworkCore;
 

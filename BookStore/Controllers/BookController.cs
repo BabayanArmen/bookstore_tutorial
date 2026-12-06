@@ -1,5 +1,5 @@
 ﻿using BookStore.DTOs.Book;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Services.BookServices;
 using Microsoft.AspNetCore.Mvc;
 

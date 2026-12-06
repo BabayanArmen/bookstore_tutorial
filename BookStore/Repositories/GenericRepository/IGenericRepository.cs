@@ -1,5 +1,5 @@
 ﻿using BookStore.Entities;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Models;
 
 namespace BookStore.Repositories.GenericRepository

@@ -1,6 +1,6 @@
 ﻿using BookStore.DTOs.Author;
 using BookStore.DTOs.Book;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Models;
 
 namespace BookStore.Services.BookServices

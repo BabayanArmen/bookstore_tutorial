@@ -2,7 +2,7 @@
 using BookStore.Models;
 using System.Xml.Linq;
 
-namespace BookStore.FIlters
+namespace BookStore.Filters
 {
     public class BookFilter : BaseFilter<Book>
     {

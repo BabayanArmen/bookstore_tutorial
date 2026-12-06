@@ -31,14 +31,3 @@ namespace BookStore.Data.Configutations
         }
     }
 }
-
-
-
-
-
-
-//builder.HasOne(b => b.Author)
-//    .WithMany(a => a.Books)
-//    .HasForeignKey(b => b.AuthorId)
-//    .IsRequired()
-//    .OnDelete(DeleteBehavior.Cascade);

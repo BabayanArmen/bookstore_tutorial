@@ -1,7 +1,7 @@
 ﻿using BookStore.DTOs.Author;
 using BookStore.DTOs.Book;
 using BookStore.Entities;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Repositories.GenericRepository;
 
 namespace BookStore.Repositories.BookRepository

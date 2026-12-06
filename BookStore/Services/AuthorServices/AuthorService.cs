@@ -1,5 +1,5 @@
 ﻿using BookStore.DTOs.Author;
-using BookStore.FIlters;
+using BookStore.Filters;
 using BookStore.Mappers;
 using BookStore.Models;
 using BookStore.Repositories.AuthorRepository;
@@ -50,7 +50,9 @@ namespace BookStore.Services.AuthorServices
             var result = await _repo.GetAllAsync
                 (
                     filter, 
-                    query => query.Include(x => x.Books) 
+                    query => query
+                        .Include(x => x.Books)
+                        .Include(x => x.AuthorPublishers)
                 );
 
             if (result == null)

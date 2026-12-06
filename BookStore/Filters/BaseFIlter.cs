@@ -1,7 +1,7 @@
 ﻿using BookStore.Entities;
 using BookStore.Models;
 
-namespace BookStore.FIlters
+namespace BookStore.Filters
 {
     public abstract class BaseFilter<T> where T : BaseEntity
     {
