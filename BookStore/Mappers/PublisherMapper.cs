@@ -5,7 +5,7 @@ namespace BookStore.Mappers
 {
     public static class PublisherMapper
     {
-        public static PublisherDto ToDto(this Publisher publisher)
+        public static PublisherDto ToDto(this Publisher publisher, bool includeAuthors = false)
         {
             return new PublisherDto
             {
@@ -18,7 +18,13 @@ namespace BookStore.Mappers
 
                 AuthorIds = publisher.AuthorPublishers
                     .Select(ap => ap.AuthorId)
-                    .ToList()
+                    .ToList(),
+
+                Authors = includeAuthors
+                    ? publisher.AuthorPublishers
+                        .Select(ap => ap.Author.ToDto())
+                        .ToList()
+                    : null,
             };
         }
 

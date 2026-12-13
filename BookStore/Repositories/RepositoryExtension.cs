@@ -1,5 +1,6 @@
 ﻿using BookStore.Repositories.AuthorRepository;
 using BookStore.Repositories.BookRepository;
+using BookStore.Repositories.PublisherRepository;
 
 namespace BookStore.Repositories
 {
@@ -9,6 +10,7 @@ namespace BookStore.Repositories
         {
             services.AddScoped<IAuthorRepo, AuthorRepo>();
             services.AddScoped<IBookRepo, BookRepo>();
+            services.AddScoped<IPublisherRepo, PublisherRepo>();
             return services;
         }
     }

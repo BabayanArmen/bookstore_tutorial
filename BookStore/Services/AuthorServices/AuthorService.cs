@@ -72,7 +72,9 @@ namespace BookStore.Services.AuthorServices
             var author = await _repo.GetByIdAsync
                 (
                     id,
-                    query => query.Include(x => x.Books)
+                    query => query
+                        .Include(x => x.Books)
+                        .Include(x => x.AuthorPublishers)
                 );
 
             if (author == null)
@@ -80,7 +82,7 @@ namespace BookStore.Services.AuthorServices
                 return Result.Fail<AuthorDto>("Author not found");
             }
 
-            return Result.Success<AuthorDto>(author.ToDto(includeBook: true));
+            return Result.Success<AuthorDto>(author.ToDto(includeBook: true, includePublisher: true));
         }
 
         public async Task<Response<bool>> Update(UpdateAuthorDto dto)

@@ -74,8 +74,6 @@ namespace BookStore.Repositories.GenericRepository
             }
 
             entity.IsDeleted = true;
-            entity.ModifyDate = DateTime.UtcNow;
-
             await _db.SaveChangesAsync();
 
             return true;

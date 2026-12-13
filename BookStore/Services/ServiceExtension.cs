@@ -1,5 +1,6 @@
 ﻿using BookStore.Services.AuthorServices;
 using BookStore.Services.BookServices;
+using BookStore.Services.PublisherServices;
 
 namespace BookStore.Services
 {
@@ -9,6 +10,7 @@ namespace BookStore.Services
         {
             services.AddScoped<IAuthorService, AuthorService>();
             services.AddScoped<IBookService, BookService>();
+            services.AddScoped<IPublisherService, PublisherService>();
             return services;
         }
     }

@@ -38,7 +38,6 @@ namespace BookStore.Repositories.BookRepository
 
             if (hasChanges)
             {
-                existingBook.ModifyDate = book.ModifyDate;
                 await base.SaveChangesAsync();
             }
 

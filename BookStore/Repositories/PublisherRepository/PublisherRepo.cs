@@ -3,6 +3,7 @@ using BookStore.DTOs.Publisher;
 using BookStore.Entities;
 using BookStore.Filters;
 using BookStore.Repositories.GenericRepository;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookStore.Repositories.PublisherRepository;
 
@@ -10,16 +11,29 @@ public class PublisherRepo : GenericRepository<Publisher, PublisherFilter> , IPu
 {
     public PublisherRepo(AppDbContext db) : base(db)
     {
-        
     }
 
-    public Task<bool> UpdateAsync(UpdatePublisherDto book)
+    public async Task<bool> UpdateAsync(UpdatePublisherDto dto)
     {
-        throw new NotImplementedException();
+        var existingPublisher = await base.GetByIdAsync(dto.Id);
+
+        if (existingPublisher is null)
+        {
+            return false;
+        }
+
+        if (existingPublisher.Title.ToLower().Trim() != dto.Title.ToLower().Trim())
+        {
+            existingPublisher.Title = dto.Title;
+            await base.SaveChangesAsync();
+        }
+
+        return true;
     }
 
-    public Task<bool> DublicateTitle(string title)
+    public async Task<bool> DublicateTitle(string title)
     {
-        throw new NotImplementedException();
+        return await _db.Publishers
+            .AnyAsync(x  => x.Title == title);
     }
 }

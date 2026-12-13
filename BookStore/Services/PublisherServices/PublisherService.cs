@@ -1,0 +1,98 @@
+﻿using BookStore.DTOs.Author;
+using BookStore.DTOs.Publisher;
+using BookStore.Filters;
+using BookStore.Mappers;
+using BookStore.Models;
+using BookStore.Repositories.PublisherRepository;
+using Microsoft.EntityFrameworkCore;
+
+namespace BookStore.Services.PublisherServices
+{
+    public class PublisherService : IPublisherService
+    {
+
+        private readonly IPublisherRepo _repo;
+
+        public PublisherService(IPublisherRepo repo)
+        {
+            _repo = repo;
+        }
+
+        public async Task<Response<PublisherDto>> Add(CreatePublisherDto dto)
+        {
+            if (await _repo.DublicateTitle(dto.Title))
+            {
+                return Result.Fail<PublisherDto>("Title is already exists");
+            }
+
+            var publisher = await _repo.AddAsync(dto.CreateToEntity());
+
+            if (publisher == null)
+            {
+                return Result.Fail<PublisherDto>("Not Created");
+            }
+
+            return Result.Success<PublisherDto>(publisher.ToDto());
+        }
+
+        public async Task<Response<bool>> Delete(int id)
+        {
+            var result = await _repo.DeleteAsync(id);
+
+            if (!result)
+            {
+                return Result.Fail<bool>("Publisher not found");
+            }
+
+            return Result.Success<bool>(result);
+        }
+
+        public async Task<Response<List<PublisherDto>>> GetAll(PublisherFilter filter)
+        {
+            var result = await _repo.GetAllAsync
+                (
+                    filter,
+                    query => query.Include(x => x.AuthorPublishers)
+                );
+
+            if (result == null)
+            {
+                return Result.Fail<List<PublisherDto>>("Result not found");
+            }
+
+            return Result.Success<List<PublisherDto>>
+                (
+                    result?.Data?.Select(x => x.ToDto()).ToList(),
+                    result?.PageInfo
+                );
+        }
+
+        public async Task<Response<PublisherDto>> GetById(int id)
+        {
+            var publisher = await _repo.GetByIdAsync
+                (
+                    id,
+                    query => query.Include(x => x.AuthorPublishers)
+                );
+
+            if (publisher == null)
+            {
+                return Result.Fail<PublisherDto>("Publisher not found");
+            }
+
+            return Result.Success<PublisherDto>(publisher.ToDto(includeAuthors : true));
+        }
+
+        public async Task<Response<bool>> Update(UpdatePublisherDto dto)
+        {
+            bool result = await _repo.UpdateAsync(dto);
+
+            if (!result)
+            {
+                return Result.Fail<bool>("Publisher not found");
+            }
+
+            return Result.Success<bool>(result);
+        }
+    }
+}

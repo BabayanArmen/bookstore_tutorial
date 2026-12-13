@@ -25,7 +25,6 @@ namespace BookStore.Repositories.AuthorRepository
             if (existingAuthor.Name.ToLower().Trim() != author.Name.ToLower().Trim())
             {
                 existingAuthor.Name = author.Name;
-                existingAuthor.ModifyDate = DateTime.UtcNow;
                 await base.SaveChangesAsync();
             }
 

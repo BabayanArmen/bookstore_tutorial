@@ -3,6 +3,7 @@ using BookStore.Filters;
 using BookStore.Mappers;
 using BookStore.Models;
 using BookStore.Repositories.BookRepository;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookStore.Services.BookServices
 {
@@ -49,7 +50,11 @@ namespace BookStore.Services.BookServices
 
         public async Task<Response<List<BookDto>>> GetAll(BookFilter filter)
         {
-            var result = await _repo.GetAllAsync(filter);
+            var result = await _repo.GetAllAsync
+                (
+                    filter,
+                    query => query.Include(x => x.Author)
+                );
 
             if (result is null)
             {
@@ -65,7 +70,11 @@ namespace BookStore.Services.BookServices
 
         public async Task<Response<BookDto>> GetById(int id)
         {
-            var book = await _repo.GetByIdAsync(id);
+            var book = await _repo.GetByIdAsync
+                (
+                    id,
+                    query => query.Include(x => x.Author)
+                );
 
             if (book is null)
             {

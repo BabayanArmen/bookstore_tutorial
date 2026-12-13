@@ -6,7 +6,12 @@ namespace BookStore.Mappers
 {
     public static class AuthorMapper
     {
-        public static AuthorDto ToDto(this Author author, bool includeBook = false)
+        public static AuthorDto ToDto
+            (
+                this Author author, 
+                bool includeBook = false,
+                bool includePublisher = false
+            )
         {
             return new AuthorDto
             {
@@ -20,18 +25,24 @@ namespace BookStore.Mappers
                     .Select(b => b.Id)
                     .ToList(),
 
-                Books = includeBook 
+                Books = includeBook
                     ? author.Books
-                    .Select(b => new BookDto
-                    {
-                        Id = b.Id,
-                        Title = b.Title,
-                    }).ToList() 
+                        .Select(b => new BookDto
+                        {
+                            Id = b.Id,
+                            Title = b.Title,
+                        }).ToList()
                     : null,
 
                 PublisherIds = author.AuthorPublishers
                     .Select(ap => ap.PublisherId)
-                    .ToList()
+                    .ToList(),
+
+                Publishers = includePublisher
+                    ? author.AuthorPublishers
+                        .Select(ap => ap.Publisher.ToDto())
+                        .ToList()
+                    : null,
             };
         }
 
