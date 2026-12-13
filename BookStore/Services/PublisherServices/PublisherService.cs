@@ -1,5 +1,4 @@
-﻿using BookStore.DTOs.Author;
-using BookStore.DTOs.Publisher;
+﻿using BookStore.DTOs.Publisher;
 using BookStore.Filters;
 using BookStore.Mappers;
 using BookStore.Models;
