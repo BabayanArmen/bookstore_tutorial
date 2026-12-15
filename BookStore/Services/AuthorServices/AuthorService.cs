@@ -53,6 +53,7 @@ namespace BookStore.Services.AuthorServices
                     query => query
                         .Include(x => x.Books)
                         .Include(x => x.AuthorPublishers)
+                        .AsSplitQuery()
                 );
 
             if (result == null)
@@ -75,6 +76,7 @@ namespace BookStore.Services.AuthorServices
                     query => query
                         .Include(x => x.Books)
                         .Include(x => x.AuthorPublishers)
+                        .AsSplitQuery()
                 );
 
             if (author == null)
