@@ -12,5 +12,8 @@ namespace BookStore.Services.AuthorServices
         Task<Response<AuthorDto>> Add(CreateAuthorDto dto);
         Task<Response<bool>> Update(UpdateAuthorDto dto);
         Task<Response<bool>> Delete(int id);
+
+        Task<Response<bool>> AddPublishers(List<int> publisherId, int authorId);
+        Task<Response<bool>> RemovePublishers(List<int> publisherId, int authorId);
     }
 }

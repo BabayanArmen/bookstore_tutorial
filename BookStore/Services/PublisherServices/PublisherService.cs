@@ -1,6 +1,4 @@
-﻿using BookStore.DTOs.Author;
-using BookStore.DTOs.Publisher;
-using BookStore.Entities;
+﻿using BookStore.DTOs.Publisher;
 using BookStore.Filters;
 using BookStore.Mappers;
 using BookStore.Models;
@@ -16,9 +14,10 @@ namespace BookStore.Services.PublisherServices
         private readonly IPublisherRepo _repo;
         private readonly IAuthorPublisherRepo _authorPublisherRepo;
 
-        public PublisherService(IPublisherRepo repo)
+        public PublisherService(IPublisherRepo repo, IAuthorPublisherRepo authorPublisherRepo)
         {
             _repo = repo;
+            _authorPublisherRepo = authorPublisherRepo;
         }
 
         public async Task<Response<PublisherDto>> Add(CreatePublisherDto dto)

@@ -2,6 +2,7 @@
 using BookStore.Filters;
 using BookStore.Mappers;
 using BookStore.Models;
+using BookStore.Repositories.AuthorPublisherRepository;
 using BookStore.Repositories.AuthorRepository;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,9 +12,11 @@ namespace BookStore.Services.AuthorServices
     {
 
         private readonly IAuthorRepo _repo;
-        public AuthorService(IAuthorRepo repo)
+        private readonly IAuthorPublisherRepo _authorPublisherRepo;
+        public AuthorService(IAuthorRepo repo, IAuthorPublisherRepo authorPublisherRepo)
         {
             _repo = repo;
+            _authorPublisherRepo = authorPublisherRepo;
         }
 
         public async Task<Response<AuthorDto>> Add(CreateAuthorDto dto)
@@ -94,6 +97,29 @@ namespace BookStore.Services.AuthorServices
             if (!result)
             {
                 return Result.Fail<bool>("Author not found");
+            }
+
+            return Result.Success<bool>(result);
+        }
+
+        public async Task<Response<bool>> AddPublishers(List<int> publisherId, int authorId)
+        {
+            var result = await _authorPublisherRepo.AddPublishersToAuthor(publisherId, authorId);
+
+            if (!result)
+            {
+                return Result.Fail<bool>("Dublicate");
+            }
+
+            return Result.Success<bool>(result);
+        }
+        public async Task<Response<bool>> RemovePublishers(List<int> publisherId, int authorId)
+        {
+            var result = await _authorPublisherRepo.RemovePublishersFromAuthor(publisherId, authorId);
+
+            if (!result)
+            {
+                return Result.Fail<bool>("Items not found");
             }
 
             return Result.Success<bool>(result);
