@@ -55,6 +55,7 @@ namespace BookStore.Services.PublisherServices
                 (
                     filter,
                     query => query.Include(x => x.AuthorPublishers)
+                        .ThenInclude(ap => ap.Author)
                 );
 
             if (result == null)
@@ -64,7 +65,7 @@ namespace BookStore.Services.PublisherServices
 
             return Result.Success<List<PublisherDto>>
                 (
-                    result?.Data?.Select(x => x.ToDto()).ToList(),
+                    result?.Data?.Select(x => x.ToDto(includeAuthors: true)).ToList(),
                     result?.PageInfo
                 );
         }

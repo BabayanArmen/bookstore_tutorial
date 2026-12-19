@@ -10,7 +10,7 @@ namespace BookStore.Controllers
     public class PublisherController(IPublisherService _publisherService) : ControllerBase
     {
         [HttpGet]
-        public async Task<IActionResult> GetAll(PublisherFilter filter)
+        public async Task<IActionResult> GetAll([FromQuery]PublisherFilter filter)
         {
             var result = await _publisherService.GetAll(filter);
             return Ok(result);
@@ -44,17 +44,17 @@ namespace BookStore.Controllers
             return Ok(result);
         }
 
-        [HttpPost("{id}/authors")]
+        [HttpPost("{publisherId}/authors")]
         public async Task<IActionResult> AddAuthors([FromBody] AddAuthorsToPublisherDto dto, [FromRoute] int publisherId)
         {
-            var result = await _publisherService.AddAuthors(dto.authorIds, publisherId);
+            var result = await _publisherService.AddAuthors(dto.AuthorIds, publisherId);
             return Ok(result);
         }
 
-        [HttpDelete("{id}/authors")]
+        [HttpDelete("{publisherId}/authors")]
         public async Task<IActionResult> RemoveAuthors([FromBody] RemoveAuthorsFromPublisherDto dto, [FromRoute] int publisherId)
         {
-            var result = await _publisherService.RemoveAuthors(dto.authorIds, publisherId);
+            var result = await _publisherService.RemoveAuthors(dto.AuthorIds, publisherId);
             return Ok(result);
         }
 

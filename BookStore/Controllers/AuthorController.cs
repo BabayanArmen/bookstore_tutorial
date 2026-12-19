@@ -1,4 +1,5 @@
 ﻿using BookStore.DTOs.Author;
+using BookStore.DTOs.Publisher;
 using BookStore.Filters;
 using BookStore.Services.AuthorServices;
 using Microsoft.AspNetCore.Mvc;
@@ -41,6 +42,20 @@ namespace BookStore.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _authorService.Delete(id);
+            return Ok(result);
+        }
+
+        [HttpPost("{authorId}/publishers")]
+        public async Task<IActionResult> AddPublishers([FromBody] AddPublishersToAuthorDto dto, [FromRoute] int authorId)
+        {
+            var result = await _authorService.AddPublishers(dto.PublisherId, authorId);
+            return Ok(result);
+        }
+
+        [HttpDelete("{authorId}/publishers")]
+        public async Task<IActionResult> RemovePublishers([FromBody] RemovePublishersFromAuthorDto dto, [FromRoute] int authorId)
+        {
+            var result = await _authorService.RemovePublishers(dto.PublisherId, authorId);
             return Ok(result);
         }
 

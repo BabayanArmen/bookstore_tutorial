@@ -2,6 +2,6 @@
 {
     public class RemoveAuthorsFromPublisherDto
     {
-        public List<int> authorIds { get; set; }
+        public List<int> AuthorIds { get; set; }
     }
 }
