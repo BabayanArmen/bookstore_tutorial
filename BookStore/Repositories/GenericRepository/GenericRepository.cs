@@ -58,7 +58,7 @@ namespace BookStore.Repositories.GenericRepository
 
         public async Task<TEntity> AddAsync(TEntity entity)
         {
-            await _dbSet.AddAsync(entity);
+            _dbSet.Add(entity);
             await _db.SaveChangesAsync();
             return entity;
         }

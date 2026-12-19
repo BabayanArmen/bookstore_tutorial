@@ -1,5 +1,4 @@
-﻿using BookStore.DTOs.Author;
-using BookStore.DTOs.Publisher;
+﻿using BookStore.DTOs.Publisher;
 using BookStore.Filters;
 using BookStore.Models;
 
@@ -12,5 +11,7 @@ namespace BookStore.Services.PublisherServices
         Task<Response<PublisherDto>> Add(CreatePublisherDto dto);
         Task<Response<bool>> Update(UpdatePublisherDto dto);
         Task<Response<bool>> Delete(int id);
+        Task<Response<bool>> AddAuthorToPublisher(int authorId, int publisherId);
+        Task<Response<bool>> RemoveAuthorFromPublisher(int authorId, int publisherId);
     }
 }
