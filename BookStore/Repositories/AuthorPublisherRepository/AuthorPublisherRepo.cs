@@ -82,17 +82,31 @@ namespace BookStore.Repositories.AuthorPublisherRepository
 
         public async Task<bool> AddAuthorsToPublisher(List<int> authorIds, int publisherId)
         {
-            var existingAuthors = await _db.AuthorPublishers
-                .Where(x => x.PublisherId == publisherId && authorIds.Contains(x.AuthorId))
-                .Select(x => x.AuthorId)
+            var distinctAuthorIds = authorIds.Distinct().ToList();
+
+            var existingAuthorsWithDeleted = await _db.AuthorPublishers
+                .IgnoreQueryFilters()
+                .Where(x => x.PublisherId == publisherId && distinctAuthorIds.Contains(x.AuthorId))
                 .ToListAsync();
 
-            var newAuthorIds = authorIds
-                .Distinct()
+            var deletedItems = existingAuthorsWithDeleted
+                .Where(x => x.IsDeleted == true)
+                .ToList();
+
+            foreach (var item in deletedItems)
+            {
+                item.IsDeleted = false;
+            }
+
+            var existingAuthors = existingAuthorsWithDeleted
+                .Select(x => x.AuthorId)
+                .ToList();
+
+            var newAuthorIds = distinctAuthorIds
                 .Except(existingAuthors)
                 .ToList();
-            
-            if (newAuthorIds.Count == 0)
+
+            if (newAuthorIds.Count == 0 && deletedItems.Count ==0)
             {
                 return false;
             }
@@ -113,17 +127,32 @@ namespace BookStore.Repositories.AuthorPublisherRepository
 
         public async Task<bool> AddPublishersToAuthor(List<int> publisherIds, int authorId)
         {
-            var existingPublishers = await _db.AuthorPublishers
-                .Where(x => x.AuthorId == authorId && publisherIds.Contains(x.PublisherId))
-                .Select(x => x.PublisherId)
+            var distinctPublisherIds = publisherIds.Distinct().ToList();
+
+            var existingPublishersWithDeleted = await _db.AuthorPublishers
+                .IgnoreQueryFilters()
+                .Where(x => x.AuthorId == authorId &&
+                            distinctPublisherIds.Contains(x.PublisherId))
                 .ToListAsync();
 
-            var newPublisherIds = publisherIds
-                .Distinct()
+            var deletedItems = existingPublishersWithDeleted
+                .Where(x => x.IsDeleted == true)
+                .ToList();
+
+            foreach (var item in deletedItems)
+            {
+                item.IsDeleted = false;
+            }
+
+            var existingPublishers = existingPublishersWithDeleted
+                .Select(x => x.PublisherId)
+                .ToList();
+
+            var newPublisherIds = distinctPublisherIds
                 .Except(existingPublishers)
                 .ToList();
 
-            if (newPublisherIds.Count == 0)
+            if (newPublisherIds.Count == 0 && deletedItems.Count == 0)
             {
                 return false;
             }

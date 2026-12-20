@@ -80,6 +80,7 @@ namespace BookStore.Services.AuthorServices
                     query => query
                         .Include(x => x.Books)
                         .Include(x => x.AuthorPublishers)
+                            .ThenInclude(ap => ap.Publisher)
                         .AsSplitQuery()
                 );
 

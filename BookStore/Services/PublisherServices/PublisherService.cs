@@ -76,6 +76,7 @@ namespace BookStore.Services.PublisherServices
                 (
                     id,
                     query => query.Include(x => x.AuthorPublishers)
+                        .ThenInclude(ap => ap.Author)
                 );
 
             if (publisher == null)
