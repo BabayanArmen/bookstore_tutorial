@@ -22,9 +22,19 @@ public class PublisherRepo : GenericRepository<Publisher, PublisherFilter> , IPu
             return false;
         }
 
+        bool changes = false;
+
         if (existingPublisher.Title.ToLower().Trim() != dto.Title.ToLower().Trim())
         {
             existingPublisher.Title = dto.Title;
+            changes = true;
+        }
+
+        // TODO implement update
+        //if (dto.)
+
+        if (changes)
+        {
             await base.SaveChangesAsync();
         }
 
