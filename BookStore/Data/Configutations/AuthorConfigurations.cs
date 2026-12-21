@@ -11,7 +11,8 @@ namespace BookStore.Data.Configutations
             builder.HasKey(x => x.Id);
 
             builder.HasIndex(x => x.Name)
-                .IsUnique();
+                .IsUnique()
+                .HasFilter("\"IsDeleted\" = false");
 
             builder.Property(x => x.Name)
                 .IsRequired()

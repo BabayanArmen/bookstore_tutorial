@@ -22,9 +22,14 @@ namespace BookStore.Repositories.BookRepository
                 return false;
             }
 
+            if (await DublicateTitle(book.Title))
+            {
+                return false;
+            }
+
             bool hasChanges = false;
 
-            if (existingBook.Title.ToLower().Trim() != book.Title.ToLower().Trim())
+            if (existingBook.Title != book.Title)
             {
                 existingBook.Title = book.Title;
                 hasChanges = true;

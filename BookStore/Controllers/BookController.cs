@@ -33,7 +33,7 @@ namespace BookStore.Controllers
         [HttpPut]
         public async Task<IActionResult> Update([FromBody] UpdateBookDto dto)
         {
-            var result = _bookService.Update(dto);
+            var result = await _bookService.Update(dto);
             return Ok(result);
         }
 

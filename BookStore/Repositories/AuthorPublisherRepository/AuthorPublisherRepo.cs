@@ -59,7 +59,7 @@ namespace BookStore.Repositories.AuthorPublisherRepository
 
             return new PageResult<Author>
             {
-                Data = null,
+                Data = data,
                 PageInfo = pageInfo,
             };
         }
@@ -75,7 +75,7 @@ namespace BookStore.Repositories.AuthorPublisherRepository
 
             return new PageResult<Publisher>
             {
-                Data = null,
+                Data = data,
                 PageInfo = pageInfo,
             };
         }

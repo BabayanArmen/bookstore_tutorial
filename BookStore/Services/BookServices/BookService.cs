@@ -93,6 +93,13 @@ namespace BookStore.Services.BookServices
                 return Result.Fail<bool>("Book not found");
             }
 
+            var dublicate = await _repo.DublicateTitle(dto.Title);
+
+            if (dublicate)
+            {
+                return Result.Fail<bool>("Title is already exists");
+            }
+
             return Result.Success<bool>(result);
         }
     }

@@ -27,7 +27,7 @@ namespace BookStore.Controllers
         public async Task<IActionResult> Add([FromBody] CreatePublisherDto dto)
         {
             var result = await _publisherService.Add(dto);
-            return Ok();
+            return Ok(result);
         }
 
         [HttpPut]
