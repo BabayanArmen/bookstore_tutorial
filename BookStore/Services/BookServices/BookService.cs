@@ -19,7 +19,9 @@ namespace BookStore.Services.BookServices
 
         public async Task<Response<BookDto>> Add(CreateBookDto dto)
         {
-            var dublicate = await _repo.DublicateTitle(dto.Title);
+            //// TODO add book.AuthorId existence
+            
+            var dublicate = await _repo.DublicateTitle(dto.Title, null);
 
             if (dublicate)
             {
@@ -86,18 +88,18 @@ namespace BookStore.Services.BookServices
 
         public async Task<Response<bool>> Update(UpdateBookDto dto)
         {
+            var dublicate = await _repo.DublicateTitle(dto.Title, dto.Id);
+
+            if (dublicate)
+            {
+                return Result.Fail<bool>("Title is already exists");
+            }
+
             var result = await _repo.UpdateAsync(dto);
 
             if (!result)
             {
                 return Result.Fail<bool>("Book not found");
-            }
-
-            var dublicate = await _repo.DublicateTitle(dto.Title);
-
-            if (dublicate)
-            {
-                return Result.Fail<bool>("Title is already exists");
             }
 
             return Result.Success<bool>(result);

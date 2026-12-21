@@ -22,11 +22,6 @@ namespace BookStore.Repositories.BookRepository
                 return false;
             }
 
-            if (await DublicateTitle(book.Title))
-            {
-                return false;
-            }
-
             bool hasChanges = false;
 
             if (existingBook.Title != book.Title)
@@ -48,10 +43,10 @@ namespace BookStore.Repositories.BookRepository
 
             return true;
         }
-        public async Task<bool> DublicateTitle(string title)
+        public async Task<bool> DublicateTitle(string title, int? id = null)
         {
             return await _db.Books
-                .AnyAsync(x => x.Title == title);
+                .AnyAsync(x => x.Title.ToLower() == title.ToLower() && (id != null ? id != x.Id : true));
         }
 
     }

@@ -1,5 +1,6 @@
 ﻿using BookStore.Entities;
 using BookStore.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookStore.Filters
 {
@@ -30,9 +31,11 @@ namespace BookStore.Filters
                 query = query.Where(x => x.ModifyDate.HasValue && x.ModifyDate == ModifyDate);
             }
 
-            if (IsDeleted.HasValue)
+            if (IsDeleted.HasValue && IsDeleted == true)
             {
-                query = query.Where(x => x.IsDeleted == IsDeleted.Value);
+                query = query
+                    .IgnoreQueryFilters()
+                    .Where(x => x.IsDeleted == IsDeleted.Value);
             }
             else
             {
@@ -42,9 +45,9 @@ namespace BookStore.Filters
             return query;
         }
 
-        public (IQueryable<T>, PageInfo) GetFilterQueryWithPageInfo(IQueryable<T> query)
+        public async Task<(IQueryable<T>, PageInfo)> GetFilterQueryWithPageInfo(IQueryable<T> query)
         {
-            var totalRecords = query.Count();
+            var totalRecords = await query.CountAsync();
 
             var pageSize = Math.Clamp(Take, 1, 100);
 
@@ -66,7 +69,7 @@ namespace BookStore.Filters
             return (filteredQuery, pageInfo);
         }
 
-        public abstract (IQueryable<T>, PageInfo) Apply(IQueryable<T> query);
+        public abstract Task<(IQueryable<T>, PageInfo)> Apply(IQueryable<T> query);
 
     }
 }

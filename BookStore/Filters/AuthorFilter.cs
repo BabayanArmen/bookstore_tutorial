@@ -7,7 +7,7 @@ namespace BookStore.Filters
     {
         public string? Name { get; set; }
 
-        public override (IQueryable<Author>, PageInfo) Apply(IQueryable<Author> query)
+        public override async Task<(IQueryable<Author>, PageInfo)> Apply(IQueryable<Author> query)
         {
             query = base.BaseFilterApply(query);
 
@@ -16,7 +16,7 @@ namespace BookStore.Filters
                 query = query.Where(x => x.Name.ToLower().Contains(Name.ToLower()));
             }
 
-            return GetFilterQueryWithPageInfo(query);
+            return await GetFilterQueryWithPageInfo(query);
         }
     }
 }

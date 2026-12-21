@@ -6,7 +6,7 @@ namespace BookStore.Filters;
 public class PublisherFilter : BaseFilter<Publisher>
 {
     public string? Title { get; set; }
-    public override (IQueryable<Publisher>, PageInfo) Apply(IQueryable<Publisher> query)
+    public override async Task<(IQueryable<Publisher>, PageInfo)> Apply(IQueryable<Publisher> query)
     {
         query = base.BaseFilterApply(query);
 
@@ -15,6 +15,6 @@ public class PublisherFilter : BaseFilter<Publisher>
             query = query.Where(x => x.Title.ToLower().Trim() == Title.ToLower().Trim());
         }
         
-        return GetFilterQueryWithPageInfo(query);
+        return await GetFilterQueryWithPageInfo(query);
     }
 }

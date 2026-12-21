@@ -31,7 +31,7 @@ namespace BookStore.Repositories.GenericRepository
                 query = includesDelegate(query);
             }
 
-            var (filteredQuery, pageInfo) = filter.Apply(query);
+            var (filteredQuery, pageInfo) = await filter.Apply(query);
 
             var data = await filteredQuery.ToListAsync();
 

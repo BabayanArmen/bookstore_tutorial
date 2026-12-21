@@ -6,11 +6,11 @@ namespace BookStore.Filters
 {
     public class AuthorPublisherFilter : BaseFilter<AuthorPublisher>
     {
-        public override (IQueryable<AuthorPublisher>, PageInfo) Apply(IQueryable<AuthorPublisher> query)
+        public override async Task<(IQueryable<AuthorPublisher>, PageInfo)> Apply(IQueryable<AuthorPublisher> query)
         {
             query = base.BaseFilterApply(query);
 
-            return GetFilterQueryWithPageInfo(query);
+            return await GetFilterQueryWithPageInfo(query);
         }
     }
 }

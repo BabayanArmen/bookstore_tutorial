@@ -50,10 +50,10 @@ namespace BookStore.Repositories.AuthorPublisherRepository
 
         public async Task<PageResult<Author>?> GetAuthorsByPublisherId(int publisherId, AuthorPublisherFilter filter)
         {
-            var (filteredQuery, pageInfo) = filter.Apply(_db.AuthorPublishers);
+            var query = _db.AuthorPublishers.Where(x => x.PublisherId == publisherId);
+            var (filteredQuery, pageInfo) = await filter.Apply(query);
 
             var data = await filteredQuery
-                .Where(x => x.PublisherId == publisherId)
                 .Select(x => x.Author)
                 .ToListAsync();
 
@@ -66,10 +66,10 @@ namespace BookStore.Repositories.AuthorPublisherRepository
 
         public async Task<PageResult<Publisher>?> GetPublishersByAuthorId(int authorId, AuthorPublisherFilter filter)
         {
-            var (filteredQuery, pageInfo) = filter.Apply(_db.AuthorPublishers);
+            var query = _db.AuthorPublishers.Where(x => x.AuthorId == authorId);
+            var (filteredQuery, pageInfo) = await filter.Apply(query);
 
             var data = await filteredQuery
-                .Where(x => x.AuthorId == authorId)
                 .Select(x => x.Publisher)
                 .ToListAsync();
 

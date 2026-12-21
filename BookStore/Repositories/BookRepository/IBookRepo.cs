@@ -9,6 +9,6 @@ namespace BookStore.Repositories.BookRepository
     public interface IBookRepo : IGenericRepository<Book, BookFilter>
     {
         Task<bool> UpdateAsync(UpdateBookDto book);
-        Task<bool> DublicateTitle(string title);
+        Task<bool> DublicateTitle(string title, int? id = null);
     }
 }
